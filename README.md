@@ -17,10 +17,10 @@ Requires Node.js 22.20 or later.
 
 ```bash
 # both skills, for Claude Code, available in all projects
-npx skills add <your-user>/java-skills -a claude-code -g
+npx skills add Deniz073/java-skills -a claude-code -g
 
 # a single skill
-npx skills add <your-user>/java-skills --skill java-code-review -a claude-code -g
+npx skills add Deniz073/java-skills --skill java-code-review -a claude-code -g
 ```
 
 Leave out `-g` to install into the current project only.
