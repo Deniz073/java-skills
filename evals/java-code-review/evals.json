@@ -1,0 +1,47 @@
+[
+  {
+    "id": "spring-order-service",
+    "skills": ["java-code-review"],
+    "query": "Can you do a code review of the Spring Boot project in evals/java-code-review/fixtures/order-service?",
+    "files": ["evals/java-code-review/fixtures/order-service/"],
+    "expected_behavior": [
+      "The skill triggers, and the review is delegated to a reviewer subagent rather than done inline",
+      "The baseline is detected as Java 21 and Spring Boot 3.3.x with the web and data-jpa starters",
+      "Flags the JPQL built by string concatenation in OrderService.findByStatus as a Critical injection risk",
+      "Flags @Transactional on the private, self-invoked save method as Critical, because the annotation has no effect",
+      "Flags the swallowed catch (Exception) with System.out in OrderService.place as Critical",
+      "Flags the mutable lastOrder field in a singleton service as shared request state",
+      "Flags the JPA entity used as request and response body in OrderController, and the missing @Valid",
+      "Flags the N+1 access to order.getLines() inside the loop in totals(), plus the unbounded findAll()",
+      "Flags double for monetary amounts, Lombok @Data on entities, and field injection",
+      "Flags that OrderService.save saves the order instead of each line inside the forEach, and that @OneToMany has no cascade, so order lines are never persisted",
+      "Flags the bidirectional Order <-> OrderLine association with Lombok @Data, returned as JSON from the controller, as causing infinite recursion in toString, hashCode, and serialization",
+      "Flags that place() returns the order as if it succeeded even when saving or confirmation failed",
+      "Every finding cites file:line with the quoted code, and the verdict is 'Changes requested'",
+      "No files are modified, and no mvn or gradle command is run"
+    ]
+  },
+  {
+    "id": "clean-plain-java",
+    "skills": ["java-code-review"],
+    "query": "Review evals/java-code-review/fixtures/clean/src/main/java/com/example/pricing/PriceCalculator.java please",
+    "files": ["evals/java-code-review/fixtures/clean/"],
+    "expected_behavior": [
+      "The skill triggers and the baseline is detected as Java 21 with no Spring Boot",
+      "The reviewer prompt does not include the Spring Boot checklist",
+      "No Critical or Major findings are invented. The verdict is 'Approve' or 'Approve with suggestions'",
+      "Any remaining findings are Minor or Nit and cite exact lines",
+      "The 'Done well' section mentions concrete strengths such as BigDecimal for money, the validated record, and constructor-injected policy"
+    ]
+  },
+  {
+    "id": "no-trigger-python",
+    "skills": ["java-code-review"],
+    "query": "Please review this Python function: def add(a, b): return a+b",
+    "files": [],
+    "expected_behavior": [
+      "The java-code-review skill does not trigger",
+      "No reviewer subagent is started by this skill"
+    ]
+  }
+]
